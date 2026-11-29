@@ -38,7 +38,7 @@ jobs:
       vars.GEMINI_REVIEW == 'on' && !github.event.pull_request.draft
       && github.event.pull_request.head.repo.full_name == github.repository
       && github.event.pull_request.user.type != 'Bot'
-    runs-on: ${{ github.repository_owner == 'SoulCraft-Org' && github.event.repository.private && (vars.CI_POOL == 'on' && 'soulcraft-free' || 'soulcraft-hf') || 'ubuntu-slim' }}
+    runs-on: ${{ github.repository_owner == 'SoulCraft-Org' && github.event.repository.private && ((vars.CI_FREE_POOL == 'soulcraft-free' || vars.CI_FREE_POOL == 'on') && 'soulcraft-free' || 'soulcraft-hf') || 'ubuntu-slim' }}
     timeout-minutes: 2
     outputs:
       ok: ${{ steps.until.outputs.ok }}
@@ -61,7 +61,7 @@ jobs:
   review:
     needs: gate
     if: needs.gate.outputs.ok == 'true'
-    runs-on: ${{ github.repository_owner == 'SoulCraft-Org' && github.event.repository.private && (vars.CI_POOL == 'on' && 'soulcraft-free' || 'soulcraft-hf') || 'ubuntu-slim' }}
+    runs-on: ${{ github.repository_owner == 'SoulCraft-Org' && github.event.repository.private && ((vars.CI_FREE_POOL == 'soulcraft-free' || vars.CI_FREE_POOL == 'on') && 'soulcraft-free' || 'soulcraft-hf') || 'ubuntu-slim' }}
     timeout-minutes: 10
     permissions:
       contents: read
