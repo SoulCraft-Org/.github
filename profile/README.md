@@ -4,9 +4,9 @@
 
 <div align="center">
 
-<img src="hero.svg" width="100%" alt="SoulCraft: crafting intelligent and conscious beings">
+<img src="hero.svg" width="100%" alt="SoulCraft: crafting intelligence models today, and if possible, conscious beings someday.">
 
-<h3>SoulCraft's mission is to craft intelligent beings, and eventually conscious beings.</h3>
+<h3>Crafting intelligence models today, and if possible, conscious beings someday.</h3>
 
 <p>Life is a game. We are in a simulation. Intelligences level up. Computers level up.</p>
 

@@ -38,7 +38,7 @@ for i, (x, y) in enumerate(spots):
 spark = "M0,-9 Q1.4,-1.4 9,0 Q1.4,1.4 0,9 Q-1.4,1.4 -9,0 Q-1.4,-1.4 0,-9 Z"   # a four-point spark, the brand's star
 orbit = f"M{CX + ORX},{CY} A{ORX},{ORY} 0 1 1 {CX - ORX},{CY} A{ORX},{ORY} 0 1 1 {CX + ORX},{CY}"
 
-hero = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-label="SoulCraft: crafting intelligent and conscious beings">
+hero = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-label="SoulCraft: crafting intelligence models today, and if possible, conscious beings someday.">
   <title>SoulCraft</title>
   <style>
     .tw {{ animation-name: tw; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }}
