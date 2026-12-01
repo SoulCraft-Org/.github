@@ -1,9 +1,8 @@
-"""make_svgs.py: builds hero.svg (the brand lockup, animated) and divider.svg for SoulCraft-Org's profile README (profile/README.md).
+"""make_svgs.py: builds hero.svg (the Halo Face brand lockup, animated) and divider.svg for SoulCraft-Org's profile README.
 
-The lockup PNG (rendered from the brand files with the real Outfit and Lora fonts) is embedded as the base
-layer, so the type is exact on GitHub, which loads no web fonts inside an SVG image. Everything animated is drawn
-over it at the lockup's own coordinates (lockup-horizontal.svg: the mark is translate(40,60) scale(0.66) of a
-600x600 group whose star centre is (300,296), so (238,255) here).
+The lockup PNG (1280x320 on Night Blue, rendered with Lora Italic and outlined Cinzel paths) is embedded as the base
+layer so typography renders accurately inside GitHub README images. Subtle twinkling stars and a soft breathing halo glow
+animate in empty margins around the Halo Face center (248, 148).
 """
 import base64
 import pathlib
@@ -11,72 +10,65 @@ import random
 import sys
 
 HERE = pathlib.Path(__file__).parent
-# usage: python3 make_svgs.py <lockup-horizontal.png> [out dir, default: beside this script]
-#   the PNG is the brand's horizontal logo lockup
+# usage: python3 make_svgs.py [lockup-horizontal.png] [out dir, default: beside this script]
 lockup = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "lockup-horizontal.png"
 out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else HERE
 png = base64.b64encode(lockup.read_bytes()).decode()
 
-CX, CY = 238, 255                     # the gold star's centre in the 1600x520 lockup
-ORX, ORY, TILT = 153, 99, -22         # the violet orbit ellipse (232x150 at scale 0.66, rotated -22)
+W, H = 1280, 320
+CX, CY = 248, 148                     # Halo Face circle center in the 1280x320 Night Blue lockup
 
-# Twinkling stars only where the artwork is empty: above and below the wordmark, and the right-hand field.
+# Twinkling stars only in empty sky margins around the Halo Face, wordmark, and tagline.
 random.seed(7)
-spots = [(x, y) for x, y in [
-    (470, 60), (560, 118), (700, 40), (820, 96), (960, 52), (1090, 120), (1240, 70), (1330, 150), (1420, 44),
-    (1540, 110), (1500, 230), (1290, 260), (1560, 340), (1400, 400), (1270, 470), (1120, 430), (980, 486),
-    (820, 440), (660, 470), (520, 430), (1460, 488), (60, 40), (120, 490), (410, 470)]]
+spots = [
+    (52, 44), (108, 92), (44, 198), (96, 268), (186, 282),
+    (360, 34), (490, 28), (640, 26), (790, 34), (940, 28), (1090, 42),
+    (1168, 66), (1228, 124), (1146, 192), (1236, 244), (1182, 288),
+    (1040, 282), (880, 286), (720, 280), (560, 286), (400, 280),
+]
 stars = []
 for i, (x, y) in enumerate(spots):
-    r = random.choice([1.4, 1.7, 2.0, 2.4])
-    dur = random.uniform(2.6, 5.2)
+    r = random.choice([1.2, 1.5, 1.8, 2.1])
+    dur = random.uniform(2.8, 5.4)
     delay = random.uniform(0, 5)
-    fill = "#F5F3EC" if i % 5 else "#E8C25A"
+    fill = "#f5f0e1" if i % 5 else "#e8c25a"
     stars.append(f'<circle class="tw" cx="{x}" cy="{y}" r="{r}" fill="{fill}" '
                  f'style="animation-duration:{dur:.1f}s;animation-delay:-{delay:.1f}s"/>')
 
-spark = "M0,-9 Q1.4,-1.4 9,0 Q1.4,1.4 0,9 Q-1.4,1.4 -9,0 Q-1.4,-1.4 0,-9 Z"   # a four-point spark, the brand's star
-orbit = f"M{CX + ORX},{CY} A{ORX},{ORY} 0 1 1 {CX - ORX},{CY} A{ORX},{ORY} 0 1 1 {CX + ORX},{CY}"
-
-hero = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-label="SoulCraft: crafting intelligence models today, and if possible, conscious beings someday.">
+hero = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="SoulCraft Halo Face: crafting intelligence models today, and if possible, conscious beings someday.">
   <title>SoulCraft</title>
   <style>
     .tw {{ animation-name: tw; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }}
     @keyframes tw {{ 0%, 100% {{ opacity: .15 }} 50% {{ opacity: .95 }} }}
     .breath {{ animation: breath 6s ease-in-out infinite; transform-origin: {CX}px {CY}px; }}
-    @keyframes breath {{ 0%, 100% {{ opacity: .10; transform: scale(.92) }} 50% {{ opacity: .55; transform: scale(1.06) }} }}
+    @keyframes breath {{ 0%, 100% {{ opacity: .08; transform: scale(.94) }} 50% {{ opacity: .36; transform: scale(1.05) }} }}
     .shoot {{ animation: shoot 9s ease-in infinite; }}
     @keyframes shoot {{ 0%, 78% {{ opacity: 0; transform: translate(0,0) }} 80% {{ opacity: 1 }}
-                         92%, 100% {{ opacity: 0; transform: translate(-260px, 100px) }} }}
-    @media (prefers-reduced-motion: reduce) {{ .tw, .breath, .shoot {{ animation: none }} .sat {{ display: none }} }}
+                         92%, 100% {{ opacity: 0; transform: translate(-220px, 85px) }} }}
+    @media (prefers-reduced-motion: reduce) {{ .tw, .breath, .shoot {{ animation: none }} }}
   </style>
   <defs>
-    <clipPath id="card"><rect width="1600" height="520" rx="28"/></clipPath>
+    <clipPath id="card"><rect width="{W}" height="{H}" rx="22"/></clipPath>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F6E2A0" stop-opacity=".9"/>
-      <stop offset="40%" stop-color="#E8C25A" stop-opacity=".35"/>
-      <stop offset="100%" stop-color="#E8C25A" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#f6e7a8" stop-opacity=".85"/>
+      <stop offset="45%" stop-color="#e8c25a" stop-opacity=".32"/>
+      <stop offset="100%" stop-color="#e8c25a" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="tail" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FBF1CE" stop-opacity=".95"/>
-      <stop offset="100%" stop-color="#F5F3EC" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#f6e7a8" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#f5f0e1" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <g clip-path="url(#card)">
-    <image width="1600" height="520" href="data:image/png;base64,{png}"/>
+    <image width="{W}" height="{H}" href="data:image/png;base64,{png}"/>
     {"".join(stars)}
-    <circle class="breath" cx="{CX}" cy="{CY}" r="150" fill="url(#glow)" style="mix-blend-mode:screen"/>
-    <g class="shoot"><line x1="1390" y1="34" x2="1500" y2="-10" stroke="url(#tail)" stroke-width="2.2" stroke-linecap="round"/></g>
-    <g transform="rotate({TILT} {CX} {CY})">
-      <g class="sat">
-        <path d="{spark}" fill="#FBF1CE" opacity=".95">
-          <animateMotion dur="16s" repeatCount="indefinite" path="{orbit}"/>
-        </path>
-      </g>
-    </g>
+    <circle class="breath" cx="{CX}" cy="{CY}" r="105" fill="url(#glow)" style="mix-blend-mode:screen"/>
+    <g class="shoot"><line x1="1150" y1="24" x2="1225" y2="-4" stroke="url(#tail)" stroke-width="2" stroke-linecap="round"/></g>
   </g>
 </svg>
 '''
+
+spark = "M0,-9 Q1.4,-1.4 9,0 Q1.4,1.4 0,9 Q-1.4,1.4 -9,0 Q-1.4,-1.4 0,-9 Z"
 
 divider = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 48" width="1600" height="48" role="img" aria-label="">
   <style>
