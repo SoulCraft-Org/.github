@@ -39,12 +39,10 @@ flowchart LR
 | Repo root and `.github/` | Default community files, issue forms and the pull request template, from Git Crafter's templates |
 | `workflow-templates/` | Three starters: CI standard, Quality pages, secret scan |
 | `gitleaks.yml` | The secret scan |
-| `gemini-review.yml` | The review gate. It runs only while a caller's switch and end-date variables allow it |
 
 ## Open choices
 
 | # | Choice | Recommendation |
 |---|---|---|
 | 1 | Org defaults add files only, or also replace the defaults repos carry | Add only |
-| 2 | Gemini review after its end date: keep it, or let the gate stop it | Let the gate stop it |
-| 3 | Workflow templates: three starters, or more | Three. Add one when an adopting repo asks |
+| 2 | Workflow templates: three starters, or more | Three. Add one when an adopting repo asks |

@@ -12,14 +12,14 @@ flowchart LR
 |---|---|
 | Org profile | The page at [github.com/SoulCraft-Org](https://github.com/SoulCraft-Org) |
 | Default files | Contributing, security, support, conduct, issue forms and a pull request template, for every repo without its own |
-| Shared workflows | `gitleaks.yml`, `gemini-review.yml`, `dependabot-automerge.yml` |
+| Shared workflows | `gitleaks.yml`, `dependabot-automerge.yml` |
 | Starter workflows | [`workflow-templates/`](workflow-templates/): CI standard, Quality pages, secret scan. Copy one into `.github/workflows/` |
 | Spec | [`SPEC.md`](SPEC.md): goals, parts and open choices |
 | Quality pages | [Quality, Speed and Consumption](https://soulcraft-org.github.io/.github/) and the Process page, built by [Git Crafter](https://github.com/SoulCraft-Org/git-crafter) |
 
 ## Call a shared workflow
 
-SoulCraft-Org's own repos call `@main`, so a change here reaches every caller. Outside this org, pin a full commit SHA instead of `@main`, so the workflow can't change under you. `gemini-review.yml` needs the variables named in its header.
+SoulCraft-Org's own repos call `@main`, so a change here reaches every caller. Outside this org, pin a full commit SHA instead of `@main`, so the workflow can't change under you.
 
 ```yaml
 # gitleaks.yml: scans the whole git history for secrets
@@ -39,18 +39,6 @@ jobs:
   automerge:
     permissions: {contents: write, pull-requests: write}
     uses: SoulCraft-Org/.github/.github/workflows/dependabot-automerge.yml@main
-```
-
-```yaml
-# gemini-review.yml: an advisory Gemini review on each pull request
-on:
-  pull_request:
-    types: [opened, reopened, ready_for_review]
-permissions: {}
-jobs:
-  review:
-    permissions: {contents: read, id-token: write, pull-requests: write}
-    uses: SoulCraft-Org/.github/.github/workflows/gemini-review.yml@main
 ```
 
 ## Folder map
