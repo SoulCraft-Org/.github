@@ -23,7 +23,6 @@
    "threat_model": "THREAT-MODEL.md",
    "threat_model_covers": [
     ".github/workflows/gitleaks.yml",
-    ".github/workflows/gemini-review.yml",
     ".github/workflows/dependabot-automerge.yml",
     "workflow-templates"
    ],
